@@ -32,7 +32,7 @@ const recentPosts = sortedPosts.filter(({ data }) => !data.featured);
     </h1>
     <a
       target="_blank"
-      href="/rss.xml"
+      href={getLocalizedPath(lang, "/rss.xml")}
       class="inline-block"
       aria-label={t("aria.rss-feed")}
       title={t("title.rss-feed")}
