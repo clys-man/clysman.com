@@ -32,7 +32,7 @@ export const ui = {
     "about.story":
       "I learned to program at the age of 11 to build my own Minecraft server (which, unfortunately, never went live). Today I build things that are less cool than a Minecraft server.",
     "about.stack":
-      "I have worked with Java, PHP, JavaScript, C# and many other technologies, as well as several cloud platforms, including GCP, AWS, Azure and DigitalOcean.",
+      "I have worked with Java, PHP, JavaScript, Python, C# and many other technologies, as well as several cloud platforms, including GCP, AWS, Azure and DigitalOcean.",
     "about.interests":
       "My main interests at the moment are software engineering, programming languages, distributed systems, artificial intelligence and data science, and this blog is where I write about these things and a few others.",
     "breadcrumb.home": "Home",
@@ -93,7 +93,7 @@ export const ui = {
     "about.story":
       "Aprendi a programar com 11 anos para construir meu servidor de Minecraft (que, infelizmente, nunca foi ao ar). Hoje eu construo coisas menos legais que um servidor de Minecraft.",
     "about.stack":
-      "Já trabalhei com Java, PHP, JavaScript, C# e diversas outras tecnologias. Também já trabalhei com diversas clouds, como GCP, AWS, Azure e DigitalOcean, entre outras.",
+      "Já trabalhei com Java, PHP, JavaScript, Python, C# e diversas outras tecnologias. Também já trabalhei com diversas clouds, como GCP, AWS, Azure e DigitalOcean, entre outras.",
     "about.interests":
       "Atualmente, meus principais interesses são engenharia de software, linguagens de programação, sistemas distribuídos, inteligência artificial e ciência de dados, e este blog é onde eu escrevo sobre essas coisas e algumas outras.",
     "breadcrumb.home": "Início",
