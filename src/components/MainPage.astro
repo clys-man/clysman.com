@@ -17,10 +17,9 @@ import {
 } from "../i18n/utils";
 
 const lang = getLangFromUrl(Astro.url);
-// Cast to any because the collection might be dynamic and not inferred properly by Astro's Strict Type
-const posts = await getCollection(getCollectionName(lang) as any);
+const posts = await getCollection(getCollectionName(lang));
 const t = useTranslations(lang);
-const sortedPosts = getSortedPosts(posts as any);
+const sortedPosts = getSortedPosts(posts);
 const featuredPosts = sortedPosts.filter(({ data }) => data.featured);
 const recentPosts = sortedPosts.filter(({ data }) => !data.featured);
 ---

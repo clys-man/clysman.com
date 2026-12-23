@@ -6,7 +6,9 @@ export function getLangFromUrl(url: URL) {
   return defaultLang;
 }
 
-export function getCollectionName(lang: keyof typeof ui): string {
+export function getCollectionName(
+  lang: keyof typeof ui
+): "blog_pt" | "blog_en" {
   if (lang === "pt_BR") return "blog_pt";
   return `blog_${lang}`;
 }
