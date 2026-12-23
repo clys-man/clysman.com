@@ -68,7 +68,9 @@ const isActive = (path: string) => {
         <button
           id="menu-btn"
           class="focus-outline self-end p-2 sm:hidden"
-          aria-label="Open Menu"
+          aria-label={t("nav.open-menu")}
+          data-open-label={t("nav.open-menu")}
+          data-close-label={t("nav.close-menu")}
           aria-expanded="false"
           aria-controls="menu-items"
         >
@@ -110,7 +112,7 @@ const isActive = (path: string) => {
                     "active-nav [&>svg]:stroke-accent": isActive("/archives"),
                   },
                 ]}
-                ariaLabel="archives"
+                ariaLabel={t("nav.archives")}
                 title={t("nav.archives")}
               >
                 <IconArchive class="hidden sm:inline-block" />
@@ -125,7 +127,7 @@ const isActive = (path: string) => {
                 "focus-outline flex p-3 sm:p-1",
                 { "[&>svg]:stroke-accent": isActive("/search") },
               ]}
-              ariaLabel="search"
+              ariaLabel={t("nav.search")}
               title={t("nav.search")}
             >
               <IconSearch />
@@ -174,7 +176,7 @@ const isActive = (path: string) => {
 
 <script>
   function toggleNav() {
-    const menuBtn = document.querySelector("#menu-btn");
+    const menuBtn = document.querySelector<HTMLElement>("#menu-btn");
     const menuItems = document.querySelector("#menu-items");
     const menuIcon = document.querySelector("#menu-icon");
     const closeIcon = document.querySelector("#close-icon");
@@ -185,7 +187,11 @@ const isActive = (path: string) => {
       const openMenu = menuBtn.getAttribute("aria-expanded") === "true";
 
       menuBtn.setAttribute("aria-expanded", openMenu ? "false" : "true");
-      menuBtn.setAttribute("aria-label", openMenu ? "Open Menu" : "Close Menu");
+      menuBtn.setAttribute(
+        "aria-label",
+        (openMenu ? menuBtn.dataset.openLabel : menuBtn.dataset.closeLabel) ??
+          ""
+      );
 
       menuItems.classList.toggle("hidden");
       menuIcon.classList.toggle("hidden");

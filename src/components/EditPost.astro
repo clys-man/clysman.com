@@ -2,12 +2,15 @@
 import type { BlogEntry } from "@/types";
 import IconEdit from "@/assets/icons/IconEdit.svg";
 import { SITE } from "@/config";
+import { getLangFromUrl, useTranslations } from "@/i18n/utils";
 
 export interface Props {
   hideEditPost?: BlogEntry["data"]["hideEditPost"];
   class?: string;
   post: BlogEntry;
 }
+
+const t = useTranslations(getLangFromUrl(Astro.url));
 
 const { hideEditPost, post, class: className = "" } = Astro.props;
 
@@ -27,6 +30,6 @@ const showEditPost =
     ]}
   >
     <IconEdit class="inline-block" />
-    <span>{SITE.editPost.text}</span>
+    <span>{t("post.edit")}</span>
   </a>
 )}

@@ -2,7 +2,9 @@
 import dayjs from "dayjs";
 import utc from "dayjs/plugin/utc";
 import timezone from "dayjs/plugin/timezone";
+import "dayjs/locale/pt-br";
 import { SITE } from "@/config";
+import { getLangFromUrl, useTranslations } from "@/i18n/utils";
 
 dayjs.extend(utc);
 dayjs.extend(timezone);
@@ -23,6 +25,9 @@ const {
   timezone: postTimezone,
 } = Astro.props;
 
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+
 /* ========== Formatted Datetime ========== */
 const isModified = modDatetime && modDatetime > pubDatetime;
 
@@ -30,13 +35,16 @@ const datetime = dayjs(isModified ? modDatetime : pubDatetime).tz(
   postTimezone || SITE.timezone
 );
 
-const date = datetime.format("D MMM, YYYY"); // e.g., '22 Mar, 2025'
+const date =
+  lang === "pt_BR"
+    ? datetime.locale("pt-br").format("D [de] MMMM [de] YYYY") // e.g., '22 de março de 2025'
+    : datetime.locale("en").format("D MMM, YYYY"); // e.g., '22 Mar, 2025'
 ---
 
 <div class:list={["flex items-center gap-x-2 opacity-90", className]}>
   {isModified && (
     <span class:list={["text-sm", { "sm:text-base": size === "lg" }]}>
-      Updated:
+      {t("post.updated")}
     </span>
   )}
   <time

@@ -6,15 +6,29 @@ import { getLangFromUrl, useTranslations } from "@/i18n/utils";
 const URL = Astro.url;
 const lang = getLangFromUrl(URL);
 const t = useTranslations(lang);
+
+const links = SHARE_LINKS.map(({ name, href, icon }) => {
+  const isMail = name === "Mail";
+  const subject = isMail
+    ? `&subject=${encodeURIComponent(t("post.mail-subject"))}`
+    : "";
+  return {
+    icon,
+    href: `${href}${URL}${subject}`,
+    linkTitle: isMail
+      ? t("post.share-mail")
+      : t("post.share-on").replace("{name}", name),
+  };
+});
 ---
 
 {SHARE_LINKS.length > 0 && (
   <div class="flex flex-none flex-col items-center justify-center gap-1 md:items-start">
     <span class="italic">{t("post.share")}</span>
     <div class="text-center">
-      {SHARE_LINKS.map(social => (
+      {links.map(social => (
         <LinkButton
-          href={`${social.href + URL}`}
+          href={social.href}
           class="scale-90 p-2 hover:rotate-6 sm:p-1"
           title={social.linkTitle}
         >

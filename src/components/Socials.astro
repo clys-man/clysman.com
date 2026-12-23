@@ -18,7 +18,14 @@ const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
 
 const links = [
-  ...SOCIALS,
+  ...SOCIALS.map(({ name, href, icon }) => ({
+    href,
+    icon,
+    linkTitle:
+      name === "Mail"
+        ? t("social.mail")
+        : t("social.profile").replace("{name}", name),
+  })),
   {
     href: getLocalizedPath(lang, "/rss.xml"),
     linkTitle: t("title.rss-feed"),

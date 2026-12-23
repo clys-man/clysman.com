@@ -12,7 +12,6 @@ export const SITE = {
   showBackButton: true, // show back button in post detail
   editPost: {
     enabled: true,
-    text: "Edit page",
     url: "https://github.com/clys-man/clysman.com/edit/main/",
   },
   dynamicOgImage: true,
