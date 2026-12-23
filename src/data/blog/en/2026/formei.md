@@ -2,6 +2,7 @@
 author: Clysman
 pubDatetime: 2026-12-23T04:26:00Z
 title: I graduated
+slug: i-graduated
 featured: false
 draft: false
 tags: []

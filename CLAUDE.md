@@ -33,7 +33,7 @@ Portuguese (`pt_BR`) is the default and is served at the root. English is served
 - **Routes are duplicated.** `src/pages/` holds Portuguese and `src/pages/en/` holds English, including `rss.xml.ts` and the per-post OG image route. A page or routing change usually needs both.
 - **Content is split** into the `blog_pt` and `blog_en` collections (`src/data/blog/{pt,en}/`), which share one schema in `src/content.config.ts`.
 - **Shared components and layouts derive the language from the URL** with `getLangFromUrl`, then pick strings (`useTranslations`), links (`getLocalizedPath`) and the collection (`getCollectionName`) from it. Page files under `src/pages/` often name their collection directly.
-- **Translations of a post are paired by path**: the same subdirectory and filename in `pt/` and `en/`. `PostDetails.astro` uses this to show the per-post language switcher. The header selector and the `hreflang` tags use `getLocalizedPages()` (`src/utils/`), which falls back to the post or tag list when a page has no translation.
+- **Translations of a post are paired by file path**: the same subdirectory and filename in `pt/` and `en/`. An optional `slug` in the frontmatter changes only the URL. `PostDetails.astro` uses this to show the per-post language switcher. The header selector and the `hreflang` tags use `getLocalizedPages()` (`src/utils/`), which falls back to the post or tag list when a page has no translation.
 - New UI strings go in both `en` and `pt_BR` in `src/i18n/ui.ts`.
 
 ### Posts

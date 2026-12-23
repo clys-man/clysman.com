@@ -1,6 +1,6 @@
 ---
 import type { ImageMetadata } from "astro";
-import { render, getCollection } from "astro:content";
+import { render } from "astro:content";
 import Layout from "@/layouts/Layout.astro";
 import Header from "@/components/Header.astro";
 import Footer from "@/components/Footer.astro";
@@ -10,6 +10,7 @@ import EditPost from "@/components/EditPost.astro";
 import ShareLinks from "@/components/ShareLinks.astro";
 import BackButton from "@/components/BackButton.astro";
 import BackToTopButton from "@/components/BackToTopButton.astro";
+import { getLocalizedPages } from "@/utils/getLocalizedPages";
 import { getPath } from "@/utils/getPath";
 import { slugifyStr } from "@/utils/slugify";
 import IconChevronLeft from "@/assets/icons/IconChevronLeft.svg";
@@ -18,7 +19,6 @@ import { SITE } from "@/config";
 import katexCss from "katex/dist/katex.min.css?url";
 import { languages } from "@/i18n/ui";
 import {
-  getCollectionName,
   getLangFromUrl,
   useTranslations,
   getLocalizedPath,
@@ -35,33 +35,8 @@ export interface Props {
 
 const { post, posts } = Astro.props;
 
-const postSlug = getPath(post.id, post.filePath, false);
-const languageEntries = Object.entries(languages) as Array<
-  [keyof typeof languages, string]
->;
-const postsByLang = new Map<keyof typeof languages, BlogEntry>();
-
-postsByLang.set(lang, post);
-
-await Promise.all(
-  languageEntries
-    .filter(([languageKey]) => languageKey !== lang)
-    .map(async ([languageKey]) => {
-      const localizedPosts = await getCollection(
-        getCollectionName(languageKey)
-      );
-      const localizedPost = localizedPosts.find(
-        entry => getPath(entry.id, entry.filePath, false) === postSlug
-      );
-
-      if (localizedPost) {
-        postsByLang.set(languageKey, localizedPost as BlogEntry);
-      }
-    })
-);
-
-const availableLanguages = languageEntries.filter(([languageKey]) =>
-  postsByLang.has(languageKey)
+const translations = (await getLocalizedPages(Astro.url)).filter(
+  ({ exists }) => exists
 );
 
 const {
@@ -147,42 +122,31 @@ const nextPost =
     >
       {title}
     </h1>
-    {availableLanguages.length > 1 && (
+    {translations.length > 1 && (
       <nav
         aria-label={t("post.languages")}
         class="mt-3 text-sm uppercase tracking-normal text-accent"
       >
         <ul class="flex flex-wrap items-center gap-2">
-          {availableLanguages.map(([languageKey, languageLabel], index) => {
-            const localizedPost = postsByLang.get(languageKey);
-            const href =
-              languageKey === lang || !localizedPost
-                ? null
-                : getLocalizedPath(
-                    languageKey,
-                    getPath(localizedPost.id, localizedPost.filePath)
-                  );
-
-            return (
-              <>
-                {index > 0 && <li aria-hidden="true">|</li>}
-                <li>
-                  {href ? (
-                    <a
-                      href={href}
-                      class="font-medium text-accent underline decoration-dashed underline-offset-4 hover:text-accent"
-                    >
-                      {languageLabel}
-                    </a>
-                  ) : (
-                    <span aria-current="page" class="font-medium text-accent">
-                      {languageLabel}
-                    </span>
-                  )}
-                </li>
-              </>
-            );
-          })}
+          {translations.map((page, index) => (
+            <>
+              {index > 0 && <li aria-hidden="true">|</li>}
+              <li>
+                {page.lang === lang ? (
+                  <span aria-current="page" class="font-medium text-accent">
+                    {languages[page.lang]}
+                  </span>
+                ) : (
+                  <a
+                    href={page.href}
+                    class="font-medium text-accent underline decoration-dashed underline-offset-4 hover:text-accent"
+                  >
+                    {languages[page.lang]}
+                  </a>
+                )}
+              </li>
+            </>
+          ))}
         </ul>
       </nav>
     )}
