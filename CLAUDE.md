@@ -20,7 +20,7 @@ There is no test suite. Verify changes with `pnpm lint`, `pnpm format:check` and
 
 Search only works in `dev` after at least one `pnpm build`.
 
-Two versions are held back on purpose: `@pagefind/default-ui` is pinned to 1.5.0 (1.5.2 and 1.6.0 always show English labels), and TypeScript stays on 6.0 until `@astrojs/check` and `typescript-eslint` support 7.
+Three versions are held back on purpose: `@pagefind/default-ui` is pinned to 1.5.0 (1.5.2 and 1.6.0 always show English labels), `katex` must match the version `rehype-katex` uses (0.16.x), because posts load its stylesheet, and TypeScript stays on 6.0 until `@astrojs/check` and `typescript-eslint` support 7.
 
 ## Architecture
 
@@ -45,7 +45,7 @@ Portuguese (`pt_BR`) is the default and is served at the root. English is served
 
 ### Markdown
 
-Configured in `astro.config.ts`: KaTeX math, Shiki with custom filename and notation (diff/highlight) transformers, and a collapsible table of contents. The TOC is generated only under a heading written in English (`## Table of contents`), in Portuguese posts too.
+Configured in `astro.config.ts`: KaTeX math (`PostDetails.astro` loads its stylesheet only in posts with formulas), Shiki with custom filename and notation (diff/highlight) transformers, and a collapsible table of contents. The TOC is generated only under a heading written in English (`## Table of contents`), in Portuguese posts too.
 
 ## Deployment
 

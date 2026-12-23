@@ -41,7 +41,7 @@ const t = useTranslations(lang);
           <h2 id="posts-tags-title" class="text-base font-semibold">
             {t("pages.tags.title")}
           </h2>
-          <span class="text-xs text-foreground/70">{tags.length}</span>
+          <span class="text-xs text-foreground/90">{tags.length}</span>
         </div>
         <ul class="flex gap-2 overflow-x-auto pb-2 lg:block lg:space-y-1 lg:overflow-visible lg:pb-0">
           {topTags.map(({ tag, tagName, count }) => (
@@ -53,7 +53,7 @@ const t = useTranslations(lang);
                 <span class="min-w-0 truncate text-accent decoration-dashed underline-offset-4 group-hover:underline">
                   #{tagName}
                 </span>
-                <span class="rounded-sm bg-muted px-1.5 py-0.5 text-xs text-foreground/75 group-hover:bg-background">
+                <span class="rounded-sm bg-muted px-1.5 py-0.5 text-xs text-foreground/90 group-hover:bg-background">
                   {count}
                 </span>
               </a>

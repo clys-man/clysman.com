@@ -8,7 +8,7 @@ html[data-theme="light"] {
   /* Catppuccin Latte */
   --background: #eff1f5;
   --foreground: #4c4f69;
-  --accent: #1e66f5;
+  --accent: #175ae0; /* Latte blue, darkened for AA contrast */
   --muted: #e6e9ef;
   --border: #dce0e8;
 }

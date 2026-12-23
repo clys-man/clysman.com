@@ -50,10 +50,10 @@ const labelMap: Record<string, string> = {
 <nav class="mx-auto mt-8 mb-1 w-full max-w-app px-4" aria-label="breadcrumb">
   <ul class="font-light [&>li]:inline [&>li:not(:last-child)>a]:hover:opacity-100">
     <li>
-      <a href={getLocalizedPath(lang, "/")} class="opacity-80">
+      <a href={getLocalizedPath(lang, "/")} class="opacity-90">
         {t("breadcrumb.home")}
       </a>
-      <span aria-hidden="true" class="opacity-80">
+      <span aria-hidden="true" class="opacity-90">
         &raquo;
       </span>
     </li>
@@ -61,7 +61,7 @@ const labelMap: Record<string, string> = {
       index + 1 === breadcrumbList.length ? (
         <li>
           <span
-            class:list={["capitalize opacity-75", { lowercase: index > 0 }]}
+            class:list={["capitalize opacity-90", { lowercase: index > 0 }]}
             aria-current="page"
           >
             {/* Translate known labels, otherwise decode URI */}
@@ -73,7 +73,7 @@ const labelMap: Record<string, string> = {
         <li>
           <a
             href={getLocalizedPath(lang, `/${breadcrumb}/`)}
-            class="capitalize opacity-70"
+            class="capitalize opacity-90"
           >
             {labelMap[decodeURIComponent(breadcrumb).toLowerCase()] ??
               breadcrumb}
