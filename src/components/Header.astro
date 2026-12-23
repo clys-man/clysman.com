@@ -13,12 +13,14 @@ import {
   useTranslations,
   getLocalizedPath,
 } from "../i18n/utils";
-import { languages, ui } from "../i18n/ui";
+import { languages } from "../i18n/ui";
+import { getLocalizedPages } from "@/utils/getLocalizedPages";
 
 const { pathname } = Astro.url;
 
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
+const localizedPages = await getLocalizedPages(Astro.url);
 
 // Strip lang prefix to work with bare paths for isActive
 const strippedPathname =
@@ -154,15 +156,9 @@ const isActive = (path: string) => {
               aria-label={t("nav.lang-toggle")}
               onchange="window.location.href = this.value"
             >
-              {Object.entries(languages).map(([key, label]) => (
-                <option
-                  value={getLocalizedPath(
-                    key as keyof typeof ui,
-                    strippedPathname
-                  )}
-                  selected={lang === key}
-                >
-                  {label}
+              {localizedPages.map(page => (
+                <option value={page.href} selected={lang === page.lang}>
+                  {languages[page.lang]}
                 </option>
               ))}
             </select>

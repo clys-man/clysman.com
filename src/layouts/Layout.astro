@@ -7,12 +7,14 @@ import {
   getLocalizedPath,
   useTranslations,
 } from "@/i18n/utils";
+import { defaultLang } from "@/i18n/ui";
+import { getLocalizedPages } from "@/utils/getLocalizedPages";
+import { getStructuredData } from "@/utils/getStructuredData";
 import "@/styles/global.css";
 
 export interface Props {
   title?: string;
   author?: string;
-  profile?: string;
   description?: string;
   ogImage?: string;
   canonicalURL?: string;
@@ -27,7 +29,6 @@ const t = useTranslations(lang);
 const {
   title = SITE.title,
   author = SITE.author,
-  profile = SITE.profile,
   description = t("site.description"),
   ogImage = SITE.ogImage ? `/${SITE.ogImage}` : "/og.png",
   canonicalURL = new URL(Astro.url.pathname, Astro.url),
@@ -38,27 +39,31 @@ const {
 
 const socialImageURL = new URL(ogImage, Astro.url);
 
-const structuredData = {
-  "@context": "https://schema.org",
-  "@type": "BlogPosting",
-  headline: `${title}`,
+const language = lang.replace("_", "-");
+const localizedPages = await getLocalizedPages(Astro.url);
+const translations = localizedPages.filter(({ exists }) => exists);
+const defaultPage = translations.find(page => page.lang === defaultLang);
+
+const structuredData = getStructuredData({
+  title,
+  description,
+  author,
+  url: `${canonicalURL}`,
   image: `${socialImageURL}`,
-  datePublished: `${pubDatetime?.toISOString()}`,
-  ...(modDatetime && { dateModified: modDatetime.toISOString() }),
-  author: [
-    {
-      "@type": "Person",
-      name: `${author}`,
-      ...(profile && { url: profile }),
-    },
-  ],
-};
+  language,
+  path:
+    Astro.url.pathname
+      .replace(new RegExp(`^/${lang}(?=/|$)`), "")
+      .replace(/\/+$/, "") || "/",
+  pubDatetime,
+  modDatetime,
+});
 ---
 
 <!doctype html>
 <html
   dir={SITE.dir}
-  lang={lang.replace("_", "-")}
+  lang={language}
   class={`${scrollSmooth && "scroll-smooth"}`}
 >
   <head>
@@ -66,6 +71,21 @@ const structuredData = {
     <meta name="viewport" content="width=device-width" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="canonical" href={canonicalURL} />
+    {translations.length > 1 &&
+      translations.map(page => (
+        <link
+          rel="alternate"
+          hreflang={page.lang.replace("_", "-")}
+          href={new URL(page.href, Astro.site)}
+        />
+      ))}
+    {translations.length > 1 && defaultPage && (
+      <link
+        rel="alternate"
+        hreflang="x-default"
+        href={new URL(defaultPage.href, Astro.site)}
+      />
+    )}
     <meta name="generator" content={Astro.generator} />
 
     <!-- General Meta Tags -->
@@ -103,11 +123,13 @@ const structuredData = {
     <meta property="twitter:image" content={socialImageURL} />
 
     <!-- Google JSON-LD Structured data -->
-    <script
-      type="application/ld+json"
-      is:inline
-      set:html={JSON.stringify(structuredData)}
-    />
+    {structuredData && (
+      <script
+        type="application/ld+json"
+        is:inline
+        set:html={JSON.stringify(structuredData).replace(/</g, "\\u003c")}
+      />
+    )}
     <!-- Enable RSS feed auto-discovery  -->
     <!-- https://docs.astro.build/en/recipes/rss/#enabling-rss-feed-auto-discovery -->
     <link
