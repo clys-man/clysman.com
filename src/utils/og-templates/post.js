@@ -130,6 +130,7 @@ export default async post => {
             type: "div",
             props: {
               style: {
+                position: "relative", // keep this card above the absolute one
                 border: "4px solid #000",
                 background: "#fefbfb",
                 borderRadius: "4px",
@@ -155,6 +156,7 @@ export default async post => {
                       type: "p",
                       props: {
                         style: {
+                          margin: "16px 0",
                           fontSize: 72,
                           fontWeight: "bold",
                           maxHeight: "84%",
@@ -178,7 +180,7 @@ export default async post => {
                             type: "span",
                             props: {
                               children: [
-                                "by ",
+                                "by",
                                 {
                                   type: "span",
                                   props: {

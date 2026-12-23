@@ -2,7 +2,7 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
-Personal site and blog (clysman.com): a static Astro 5 site forked from AstroPaper, with Tailwind CSS v4, strict TypeScript, Pagefind search and Portuguese/English content.
+Personal site and blog (clysman.com): a static Astro 7 site forked from AstroPaper, with Tailwind CSS v4, strict TypeScript, Pagefind search and Portuguese/English content.
 
 ## Commands
 
@@ -19,6 +19,8 @@ The project uses pnpm (`pnpm-lock.yaml`).
 There is no test suite. Verify changes with `pnpm lint`, `pnpm format:check` and `pnpm build`.
 
 Search only works in `dev` after at least one `pnpm build`.
+
+Two versions are held back on purpose: `@pagefind/default-ui` is pinned to 1.5.0 (1.5.2 and 1.6.0 always show English labels), and TypeScript stays on 6.0 until `@astrojs/check` and `typescript-eslint` support 7.
 
 ## Architecture
 
