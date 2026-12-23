@@ -16,12 +16,11 @@ export const ui = {
     "nav.theme": "Change theme",
     "nav.lang-toggle": "Português",
     "main.description":
-      "Bachelor's degree in Computer Science from the University of Fortaleza (UNIFOR). Professional experience in Software Engineering, building systems and applications, especially in back-end development, software architecture and technology solutions. Experience in technological research and development (R&D), taking part in projects that apply technology to process optimization and operational efficiency, with an emphasis on data analysis, machine learning, anomaly detection and failure prediction. Main interests are Software Engineering, Distributed Systems, Artificial Intelligence and Data Science.",
+      "Clysman Alves holds a Bachelor's degree in Computer Science from the University of Fortaleza (UNIFOR) and has professional experience in Software Engineering, building systems and applications, especially in back-end development, software architecture and technology solutions. Clysman also has experience in technological research and development (R&D) at UNIFOR's Center for Data Science and Artificial Intelligence (NCDIA), taking part in projects that apply technology to process optimization and operational efficiency, with an emphasis on data analysis, machine learning, anomaly detection and failure prediction. Clysman's main interests are Software Engineering, Distributed Systems, Artificial Intelligence and Data Science.",
     "main.social-links": "Links",
     "main.featured": "Featured",
     "main.recent-posts": "Recent Posts",
     "main.all-posts": "All Posts",
-    "aria.rss-feed": "rss feed",
     "title.rss-feed": "RSS Feed",
     "about.title": "About",
     "site.description":
@@ -77,12 +76,11 @@ export const ui = {
     "nav.theme": "Mudar de tema",
     "nav.lang-toggle": "English",
     "main.description":
-      "Bacharel em Ciência da Computação pela Universidade de Fortaleza (UNIFOR). Possui experiência profissional na área de Engenharia de Software, com atuação no desenvolvimento de sistemas e aplicações, especialmente em desenvolvimento back-end, arquitetura de software e construção de soluções tecnológicas. Possui experiência em pesquisa e desenvolvimento tecnológico (P&D), participando de projetos voltados à aplicação de tecnologias para otimização de processos e eficiência operacional, com ênfase em análise de dados, aprendizado de máquina, detecção de anomalias e predição de falhas. Seus interesses concentram-se nas áreas de Engenharia de Software, Sistemas Distribuídos, Inteligência Artificial e Ciência de Dados.",
+      "Clysman Alves é bacharel em Ciência da Computação pela Universidade de Fortaleza (UNIFOR). Possui experiência profissional na área de Engenharia de Software, com atuação no desenvolvimento de sistemas e aplicações, especialmente em desenvolvimento back-end, arquitetura de software e construção de soluções tecnológicas. Possui experiência em pesquisa e desenvolvimento tecnológico (P&D) pelo Núcleo de Ciência de Dados e Inteligência Artificial (NCDIA) da UNIFOR, participando de projetos voltados à aplicação de tecnologias para otimização de processos e eficiência operacional, com ênfase em análise de dados, aprendizado de máquina, detecção de anomalias e predição de falhas. Seus interesses concentram-se nas áreas de Engenharia de Software, Sistemas Distribuídos, Inteligência Artificial e Ciência de Dados.",
     "main.social-links": "Links",
     "main.featured": "Destaques",
     "main.recent-posts": "Postagens Recentes",
     "main.all-posts": "Todas as Postagens",
-    "aria.rss-feed": "feed rss",
     "title.rss-feed": "Feed RSS",
     "about.title": "Sobre",
     "site.description":

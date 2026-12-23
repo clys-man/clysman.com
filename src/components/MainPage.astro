@@ -6,7 +6,6 @@ import LinkButton from "@/components/LinkButton.astro";
 import Card from "@/components/Card.astro";
 import Hr from "@/components/Hr.astro";
 import getSortedPosts from "@/utils/getSortedPosts";
-import IconRss from "@/assets/icons/IconRss.svg";
 import IconArrowRight from "@/assets/icons/IconArrowRight.svg";
 import { SITE } from "@/config";
 import { SOCIALS } from "@/constants";
@@ -27,23 +26,7 @@ const recentPosts = sortedPosts.filter(({ data }) => !data.featured);
 
 <main id="main-content" data-layout="index">
   <section id="hero" class="pt-8 pb-6">
-    <h1 class="my-4 inline-block text-4xl font-bold sm:my-8 sm:text-5xl">
-      Clysman
-    </h1>
-    <a
-      target="_blank"
-      href={getLocalizedPath(lang, "/rss.xml")}
-      class="inline-block"
-      aria-label={t("aria.rss-feed")}
-      title={t("title.rss-feed")}
-    >
-      <IconRss
-        width={20}
-        height={20}
-        class="scale-125 stroke-accent stroke-3 rtl:-rotate-90"
-      />
-      <span class="sr-only">{t("title.rss-feed")}</span>
-    </a>
+    <h1 class="sr-only">{SITE.author}</h1>
     <div class="flex flex-col-reverse gap-6 sm:flex-row sm:items-start sm:gap-8">
       <div>
         <p>{t("main.description")}</p>

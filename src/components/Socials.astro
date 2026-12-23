@@ -1,5 +1,11 @@
 ---
+import IconRss from "@/assets/icons/IconRss.svg";
 import { SOCIALS } from "@/constants";
+import {
+  getLangFromUrl,
+  getLocalizedPath,
+  useTranslations,
+} from "@/i18n/utils";
 import LinkButton from "./LinkButton.astro";
 
 export interface Props {
@@ -7,17 +13,29 @@ export interface Props {
 }
 
 const { centered = false } = Astro.props;
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+
+const links = [
+  ...SOCIALS,
+  {
+    href: getLocalizedPath(lang, "/rss.xml"),
+    linkTitle: t("title.rss-feed"),
+    icon: IconRss,
+  },
+];
 ---
 
 <div class:list={["flex-wrap justify-center gap-1", { flex: centered }]}>
-  {SOCIALS.map(social => (
+  {links.map(link => (
     <LinkButton
-      href={social.href}
+      href={link.href}
       class="p-2 hover:rotate-6 sm:p-1"
-      title={social.linkTitle}
+      title={link.linkTitle}
     >
-      <social.icon class="inline-block size-6 scale-125 fill-transparent stroke-current stroke-2 opacity-90 group-hover:fill-transparent sm:scale-110" />
-      <span class="sr-only">{social.linkTitle}</span>
+      <link.icon class="inline-block size-6 scale-125 fill-transparent stroke-current stroke-2 opacity-90 group-hover:fill-transparent sm:scale-110" />
+      <span class="sr-only">{link.linkTitle}</span>
     </LinkButton>
   ))}
 </div>
