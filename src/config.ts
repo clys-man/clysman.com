@@ -2,7 +2,6 @@ export const SITE = {
   website: "https://clysman.com/",
   author: "Clysman Alves",
   profile: "https://clysman.com/",
-  desc: "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
   title: "Clysman",
   ogImage: "",
   lightAndDarkMode: true,

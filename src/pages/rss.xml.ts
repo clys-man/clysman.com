@@ -3,13 +3,14 @@ import { getCollection } from "astro:content";
 import { getPath } from "@/utils/getPath";
 import getSortedPosts from "@/utils/getSortedPosts";
 import { SITE } from "@/config";
+import { useTranslations } from "@/i18n/utils";
 
 export async function GET() {
   const posts = await getCollection("blog_pt");
   const sortedPosts = getSortedPosts(posts);
   return rss({
     title: SITE.title,
-    description: SITE.desc,
+    description: useTranslations("pt_BR")("site.description"),
     site: SITE.website,
     items: sortedPosts.map(({ data, id, filePath }) => ({
       link: getPath(id, filePath),

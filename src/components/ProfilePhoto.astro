@@ -1,0 +1,17 @@
+---
+import { Image } from "astro:assets";
+import profile from "@/assets/images/profile.jpg";
+import { getLangFromUrl, useTranslations } from "@/i18n/utils";
+
+const t = useTranslations(getLangFromUrl(Astro.url));
+---
+
+<Image
+  src={profile}
+  alt={t("profile.alt")}
+  width={240}
+  height={320}
+  fit="cover"
+  loading="eager"
+  class="m-0! w-40 shrink-0 sm:w-60"
+/>

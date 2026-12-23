@@ -17,16 +17,24 @@ export const ui = {
     "nav.lang-toggle": "Português",
     "main.description":
       "Bachelor's degree in Computer Science from the University of Fortaleza (UNIFOR). Professional experience in Software Engineering, building systems and applications, especially in back-end development, software architecture and technology solutions. Experience in technological research and development (R&D), taking part in projects that apply technology to process optimization and operational efficiency, with an emphasis on data analysis, machine learning, anomaly detection and failure prediction. Main interests are Software Engineering, Distributed Systems, Artificial Intelligence and Data Science.",
-    "main.lattes": "Lattes CV (in Portuguese)",
-    "main.social-links": "Social Links",
+    "main.social-links": "Links",
     "main.featured": "Featured",
     "main.recent-posts": "Recent Posts",
     "main.all-posts": "All Posts",
     "aria.rss-feed": "rss feed",
     "title.rss-feed": "RSS Feed",
     "about.title": "About",
-    "about.description":
-      "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Mauris in ultrices augue, eget viverra dolor. Cras sit amet tellus euismod, aliquet libero non, tempus mi. Etiam fringilla odio et lacus efficitur tempor. Nullam ultricies aliquam quam a porttitor. Suspendisse id blandit tellus, eu sodales enim. Curabitur molestie malesuada luctus. Duis in nunc ut tellus varius vulputate. Proin finibus ligula at turpis suscipit fringilla.",
+    "site.description":
+      "Personal site of Clysman Alves: software engineering, back-end, distributed systems, artificial intelligence and data science.",
+    "profile.alt": "Photo of Clysman Alves",
+    "about.intro":
+      "I'm Clysman Alves, a Brazilian software engineer with a Bachelor's degree in Computer Science from the University of Fortaleza (UNIFOR), where I was a member of the Center for Data Science and Artificial Intelligence (NCDIA) and worked on R&D projects in machine learning, anomaly detection and failure prediction. Today I build systems and applications, working mainly on back-end development, software architecture and artificial intelligence.",
+    "about.story":
+      "I learned to program at the age of 11 to build my own Minecraft server (which, unfortunately, never went live). Today I build things that are less cool than a Minecraft server.",
+    "about.stack":
+      "I have worked with Java, PHP, JavaScript, C# and many other technologies, as well as several cloud platforms, including GCP, AWS, Azure and DigitalOcean.",
+    "about.interests":
+      "My main interests at the moment are software engineering, programming languages, distributed systems, artificial intelligence and data science, and this blog is where I write about these things and a few others.",
     "breadcrumb.home": "Home",
     "post.previous": "Previous Post",
     "post.next": "Next Post",
@@ -70,16 +78,24 @@ export const ui = {
     "nav.lang-toggle": "English",
     "main.description":
       "Bacharel em Ciência da Computação pela Universidade de Fortaleza (UNIFOR). Possui experiência profissional na área de Engenharia de Software, com atuação no desenvolvimento de sistemas e aplicações, especialmente em desenvolvimento back-end, arquitetura de software e construção de soluções tecnológicas. Possui experiência em pesquisa e desenvolvimento tecnológico (P&D), participando de projetos voltados à aplicação de tecnologias para otimização de processos e eficiência operacional, com ênfase em análise de dados, aprendizado de máquina, detecção de anomalias e predição de falhas. Seus interesses concentram-se nas áreas de Engenharia de Software, Sistemas Distribuídos, Inteligência Artificial e Ciência de Dados.",
-    "main.lattes": "Currículo Lattes",
-    "main.social-links": "Redes Sociais",
+    "main.social-links": "Links",
     "main.featured": "Destaques",
     "main.recent-posts": "Postagens Recentes",
     "main.all-posts": "Todas as Postagens",
     "aria.rss-feed": "feed rss",
     "title.rss-feed": "Feed RSS",
     "about.title": "Sobre",
-    "about.description":
-      "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Mauris in ultrices augue, eget viverra dolor. Cras sit amet tellus euismod, aliquet libero non, tempus mi. Etiam fringilla odio et lacus efficitur tempor. Nullam ultricies aliquam quam a porttitor. Suspendisse id blandit tellus, eu sodales enim. Curabitur molestie malesuada luctus. Duis in nunc ut tellus varius vulputate. Proin finibus ligula at turpis suscipit fringilla.",
+    "site.description":
+      "Site pessoal de Clysman Alves: engenharia de software, back-end, sistemas distribuídos, inteligência artificial e ciência de dados.",
+    "profile.alt": "Foto de Clysman Alves",
+    "about.intro":
+      "Sou Clysman Alves, brasileiro, engenheiro de software e bacharel em Ciência da Computação pela Universidade de Fortaleza (UNIFOR), onde participei do Núcleo de Ciência de Dados e Inteligência Artificial (NCDIA) em projetos de P&D com aprendizado de máquina, detecção de anomalias e predição de falhas. Hoje desenvolvo sistemas e aplicações, atuando principalmente em back-end, arquitetura de software e inteligência artificial.",
+    "about.story":
+      "Aprendi a programar com 11 anos para construir meu servidor de Minecraft (que, infelizmente, nunca foi ao ar). Hoje eu construo coisas menos legais que um servidor de Minecraft.",
+    "about.stack":
+      "Já trabalhei com Java, PHP, JavaScript, C# e diversas outras tecnologias. Também já trabalhei com diversas clouds, como GCP, AWS, Azure e DigitalOcean, entre outras.",
+    "about.interests":
+      "Atualmente, meus principais interesses são engenharia de software, linguagens de programação, sistemas distribuídos, inteligência artificial e ciência de dados, e este blog é onde eu escrevo sobre essas coisas e algumas outras.",
     "breadcrumb.home": "Início",
     "post.previous": "Post Anterior",
     "post.next": "Próximo Post",

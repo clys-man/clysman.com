@@ -1,6 +1,9 @@
 import type { Props } from "astro";
 import IconMail from "@/assets/icons/IconMail.svg";
 import IconGitHub from "@/assets/icons/IconGitHub.svg";
+import IconLattes from "@/assets/icons/IconLattes.svg";
+import IconLinkedin from "@/assets/icons/IconLinkedin.svg";
+import IconOrcid from "@/assets/icons/IconOrcid.svg";
 import IconBrandX from "@/assets/icons/IconBrandX.svg";
 import IconWhatsapp from "@/assets/icons/IconWhatsapp.svg";
 import IconFacebook from "@/assets/icons/IconFacebook.svg";
@@ -22,18 +25,30 @@ export const SOCIALS: Social[] = [
     linkTitle: `${SITE.title} on GitHub`,
     icon: IconGitHub,
   },
-  // {
-  //   name: "X",
-  //   href: "https://x.com/username",
-  //   linkTitle: `${SITE.title} on X`,
-  //   icon: IconBrandX,
-  // },
-  // {
-  //   name: "LinkedIn",
-  //   href: "https://www.linkedin.com/in/username/",
-  //   linkTitle: `${SITE.title} on LinkedIn`,
-  //   icon: IconLinkedin,
-  // },
+  {
+    name: "LinkedIn",
+    href: "https://www.linkedin.com/in/clysman/",
+    linkTitle: `${SITE.title} on LinkedIn`,
+    icon: IconLinkedin,
+  },
+  {
+    name: "X",
+    href: "https://x.com/clys_man",
+    linkTitle: `${SITE.title} on X`,
+    icon: IconBrandX,
+  },
+  {
+    name: "Lattes",
+    href: "http://lattes.cnpq.br/1294389031990707",
+    linkTitle: `${SITE.title} on Lattes`,
+    icon: IconLattes,
+  },
+  {
+    name: "ORCID",
+    href: "https://orcid.org/0009-0002-4009-3638",
+    linkTitle: `${SITE.title} on ORCID`,
+    icon: IconOrcid,
+  },
   {
     name: "Mail",
     href: "mailto:contact@clysman.com",

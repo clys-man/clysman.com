@@ -2,7 +2,11 @@
 import { ClientRouter } from "astro:transitions";
 import { PUBLIC_GOOGLE_SITE_VERIFICATION } from "astro:env/client";
 import { SITE } from "@/config";
-import { getLangFromUrl, getLocalizedPath } from "@/i18n/utils";
+import {
+  getLangFromUrl,
+  getLocalizedPath,
+  useTranslations,
+} from "@/i18n/utils";
 import "@/styles/global.css";
 
 export interface Props {
@@ -17,19 +21,20 @@ export interface Props {
   scrollSmooth?: boolean;
 }
 
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+
 const {
   title = SITE.title,
   author = SITE.author,
   profile = SITE.profile,
-  description = SITE.desc,
+  description = t("site.description"),
   ogImage = SITE.ogImage ? `/${SITE.ogImage}` : "/og.png",
   canonicalURL = new URL(Astro.url.pathname, Astro.url),
   pubDatetime,
   modDatetime,
   scrollSmooth = false,
 } = Astro.props;
-
-const lang = getLangFromUrl(Astro.url);
 
 const socialImageURL = new URL(ogImage, Astro.url);
 

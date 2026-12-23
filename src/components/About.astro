@@ -1,5 +1,6 @@
 ---
-import { getLangFromUrl, useTranslations } from "../i18n/utils";
+import ProfilePhoto from "@/components/ProfilePhoto.astro";
+import { getLangFromUrl, useTranslations } from "@/i18n/utils";
 
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
@@ -9,6 +10,14 @@ const t = useTranslations(lang);
   <section id="about" class="app-prose mb-28 max-w-app prose-img:border-0">
     <h1 class="text-2xl tracking-wider sm:text-3xl">{t("about.title")}</h1>
 
-    <p>{t("about.description")}</p>
+    <div class="flex flex-col-reverse gap-6 sm:flex-row sm:items-start sm:gap-8">
+      <div class="[&>p:first-child]:mt-0">
+        <p>{t("about.intro")}</p>
+        <p>{t("about.story")}</p>
+        <p>{t("about.stack")}</p>
+        <p>{t("about.interests")}</p>
+      </div>
+      <ProfilePhoto />
+    </div>
   </section>
 </main>

@@ -1,6 +1,10 @@
 import satori from "satori";
 import { SITE } from "@/config";
+import { defaultLang } from "@/i18n/ui";
+import { useTranslations } from "@/i18n/utils";
 import loadGoogleFonts from "../loadGoogleFont";
+
+const description = useTranslations(defaultLang)("site.description");
 
 export default async () => {
   return satori(
@@ -90,7 +94,7 @@ export default async () => {
                             type: "p",
                             props: {
                               style: { margin: "16px 0", fontSize: 28 },
-                              children: SITE.desc,
+                              children: description,
                             },
                           },
                         ],
@@ -127,7 +131,7 @@ export default async () => {
       width: 1200,
       height: 630,
       embedFont: true,
-      fonts: await loadGoogleFonts(SITE.title + SITE.desc + SITE.website),
+      fonts: await loadGoogleFonts(SITE.title + description + SITE.website),
     }
   );
 };

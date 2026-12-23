@@ -1,5 +1,6 @@
 ---
 import { getCollection } from "astro:content";
+import ProfilePhoto from "@/components/ProfilePhoto.astro";
 import Socials from "@/components/Socials.astro";
 import LinkButton from "@/components/LinkButton.astro";
 import Card from "@/components/Card.astro";
@@ -43,25 +44,20 @@ const recentPosts = sortedPosts.filter(({ data }) => !data.featured);
       />
       <span class="sr-only">{t("title.rss-feed")}</span>
     </a>
-    <p>{t("main.description")}</p>
-    <p class="mt-2">
-      <a
-        href="http://lattes.cnpq.br/1294389031990707"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="text-accent underline decoration-dashed underline-offset-4 hover:opacity-80"
-      >
-        {t("main.lattes")}
-      </a>
-    </p>
-    {SOCIALS.length > 0 && (
-      <div class="mt-4 flex flex-col sm:flex-row sm:items-center">
-        <div class="me-2 mb-1 whitespace-nowrap sm:mb-0">
-          {t("main.social-links")}
-        </div>
-        <Socials />
+    <div class="flex flex-col-reverse gap-6 sm:flex-row sm:items-start sm:gap-8">
+      <div>
+        <p>{t("main.description")}</p>
+        {SOCIALS.length > 0 && (
+          <div class="mt-4 flex flex-col sm:flex-row sm:items-center">
+            <div class="me-2 mb-1 whitespace-nowrap sm:mb-0">
+              {t("main.social-links")}
+            </div>
+            <Socials />
+          </div>
+        )}
       </div>
-    )}
+      <ProfilePhoto />
+    </div>
   </section>
   <Hr />
   {featuredPosts.length > 0 && (
