@@ -10,6 +10,7 @@ import {
 import { getPath } from "./getPath";
 import getPostsByTag from "./getPostsByTag";
 import getSortedPosts from "./getSortedPosts";
+import postFilter from "./postFilter";
 
 type Lang = keyof typeof languages;
 
@@ -54,8 +55,7 @@ async function findPage(current: Lang, lang: Lang, segments: string[]) {
   );
   const key = getTranslationKey(post?.filePath);
   const translation = posts.find(
-    ({ filePath, data }) =>
-      !data.draft && key && getTranslationKey(filePath) === key
+    post => postFilter(post) && key && getTranslationKey(post.filePath) === key
   );
   return translation ? getPath(translation.id, translation.filePath) : null;
 }

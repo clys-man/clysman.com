@@ -1,3 +1,5 @@
+import { rename, rmdir } from "node:fs/promises";
+import type { AstroIntegration } from "astro";
 import { defineConfig, envField } from "astro/config";
 import tailwindcss from "@tailwindcss/vite";
 import sitemap from "@astrojs/sitemap";
@@ -14,14 +16,34 @@ import { SITE } from "./src/config";
 import remarkMath from "remark-math";
 import rehypeKatex from "rehype-katex";
 
+/**
+ * Astro only emits the root 404 as `404.html`. Hosts look for the nearest
+ * `404.html`, so `/en/404/index.html` has to become `/en/404.html`.
+ */
+const localizedNotFound: AstroIntegration = {
+  name: "localized-not-found",
+  hooks: {
+    "astro:build:done": async ({ dir }) => {
+      await rename(
+        new URL("en/404/index.html", dir),
+        new URL("en/404.html", dir)
+      );
+      await rmdir(new URL("en/404/", dir));
+    },
+  },
+};
+
 // https://astro.build/config
 export default defineConfig({
   site: SITE.website,
   // Keep whitespace between inline elements (the Astro 7 default strips it)
   compressHTML: true,
   integrations: [
+    localizedNotFound,
     sitemap({
-      filter: page => SITE.showArchives || !page.endsWith("/archives"),
+      filter: page =>
+        !page.endsWith("/404/") &&
+        (SITE.showArchives || !page.endsWith("/archives")),
     }),
   ],
   markdown: {

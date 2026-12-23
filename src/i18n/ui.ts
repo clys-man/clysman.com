@@ -24,7 +24,7 @@ export const ui = {
     "title.rss-feed": "RSS Feed",
     "about.title": "About",
     "site.description":
-      "Personal site of Clysman Alves: software engineering, back-end, distributed systems, artificial intelligence and data science.",
+      "Personal site of Clysman Alves: software engineering, programming languages, back-end, distributed systems, artificial intelligence and data science.",
     "profile.alt": "Photo of Clysman Alves",
     "about.intro":
       "I'm Clysman Alves, a Brazilian software engineer with a Bachelor's degree in Computer Science from the University of Fortaleza (UNIFOR), where I was a member of the Center for Data Science and Artificial Intelligence (NCDIA) and worked on R&D projects in machine learning, anomaly detection and failure prediction. Today I build systems and applications, working mainly on back-end development, software architecture and artificial intelligence.",
@@ -100,7 +100,7 @@ export const ui = {
     "title.rss-feed": "Feed RSS",
     "about.title": "Sobre",
     "site.description":
-      "Site pessoal de Clysman Alves: engenharia de software, back-end, sistemas distribuídos, inteligência artificial e ciência de dados.",
+      "Site pessoal de Clysman Alves: engenharia de software, linguagens de programação, back-end, sistemas distribuídos, inteligência artificial e ciência de dados.",
     "profile.alt": "Foto de Clysman Alves",
     "about.intro":
       "Sou Clysman Alves, brasileiro, engenheiro de software e bacharel em Ciência da Computação pela Universidade de Fortaleza (UNIFOR), onde participei do Núcleo de Ciência de Dados e Inteligência Artificial (NCDIA) em projetos de P&D com aprendizado de máquina, detecção de anomalias e predição de falhas. Hoje desenvolvo sistemas e aplicações, atuando principalmente em back-end, arquitetura de software e inteligência artificial.",

@@ -16,7 +16,7 @@ The project uses pnpm (`pnpm-lock.yaml`).
 - `pnpm format` / `pnpm format:check`: Prettier. `.prettierignore` is an allowlist (`src/`, `public/`, `.github/` and a few root files)
 - `pnpm sync`: regenerate content collection types after schema changes
 
-There is no test suite. Verify changes with `pnpm lint`, `pnpm format:check` and `pnpm build`.
+There is no test suite. Verify changes with `pnpm lint`, `pnpm format:check` and `pnpm build`. `.github/workflows/ci.yml` runs all three on pushes to `main` and on pull requests.
 
 Search only works in `dev` after at least one `pnpm build`.
 
@@ -40,7 +40,7 @@ Portuguese (`pt_BR`) is the default and is served at the root. English is served
 
 - Post URLs come from `getPath()` (`src/utils/getPath.ts`): subdirectories (e.g. `2025/`) become URL segments, and files or directories starting with `_` are left out of the URL. Files starting with `_` are not loaded at all.
 - `getPath()` returns no language prefix, so wrap it in `getLocalizedPath()` when building links.
-- `postFilter` hides drafts and, outside dev, posts scheduled further ahead than `SITE.scheduledPostMargin`. Lists and RSS apply it (through `getSortedPosts` and similar), but the post detail and OG routes only exclude drafts, so a scheduled post is already reachable by URL.
+- `postFilter` hides drafts and, outside dev, posts scheduled further ahead than `SITE.scheduledPostMargin`. Every route applies it, so a scheduled post only appears in the first build after its date.
 - Sorting uses `modDatetime`, falling back to `pubDatetime`.
 
 ### Markdown

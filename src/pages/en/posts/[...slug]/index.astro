@@ -4,13 +4,14 @@ import type { BlogEntry } from "@/types";
 import PostDetails from "@/layouts/PostDetails.astro";
 import getSortedPosts from "@/utils/getSortedPosts";
 import { getPath } from "@/utils/getPath";
+import postFilter from "@/utils/postFilter";
 
 export interface Props {
   post: BlogEntry;
 }
 
 export async function getStaticPaths() {
-  const posts = await getCollection("blog_en", ({ data }) => !data.draft);
+  const posts = await getCollection("blog_en", postFilter);
   return posts.map(post => ({
     params: { slug: getPath(post.id, post.filePath, false) },
     props: { post },
