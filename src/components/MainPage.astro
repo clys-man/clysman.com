@@ -43,9 +43,7 @@ const recentPosts = sortedPosts.filter(({ data }) => !data.featured);
       />
       <span class="sr-only">{t("title.rss-feed")}</span>
     </a>
-    <p>
-      {t("main.description")}
-    </p>
+    <p>{t("main.description")}</p>
     <p class="mt-2">
       <a
         href="http://lattes.cnpq.br/1294389031990707"
@@ -56,50 +54,44 @@ const recentPosts = sortedPosts.filter(({ data }) => !data.featured);
         {t("main.lattes")}
       </a>
     </p>
-    {
-      SOCIALS.length > 0 && (
-        <div class="mt-4 flex flex-col sm:flex-row sm:items-center">
-          <div class="me-2 mb-1 whitespace-nowrap sm:mb-0">
-            {t("main.social-links")}
-          </div>
-          <Socials />
+    {SOCIALS.length > 0 && (
+      <div class="mt-4 flex flex-col sm:flex-row sm:items-center">
+        <div class="me-2 mb-1 whitespace-nowrap sm:mb-0">
+          {t("main.social-links")}
         </div>
-      )
-    }
+        <Socials />
+      </div>
+    )}
   </section>
   <Hr />
-  {
-    featuredPosts.length > 0 && (
-      <>
-        <section id="featured" class="pt-12 pb-6">
-          <h2 class="text-2xl font-semibold tracking-wide">
-            {t("main.featured")}
-          </h2>
-          <ul>
-            {featuredPosts.map(data => (
-              <Card variant="h3" {...data} />
-            ))}
-          </ul>
-        </section>
-        {recentPosts.length > 0 && <Hr />}
-      </>
-    )
-  }
-  {
-    recentPosts.length > 0 && (
-      <section id="recent-posts" class="pt-12 pb-6">
+  {featuredPosts.length > 0 && (
+    <>
+      <section id="featured" class="pt-12 pb-6">
         <h2 class="text-2xl font-semibold tracking-wide">
-          {t("main.recent-posts")}
+          {t("main.featured")}
         </h2>
         <ul>
-          {recentPosts.map(
-            (data, index) =>
-              index < SITE.postPerIndex && <Card variant="h3" {...data} />
-          )}
+          {featuredPosts.map(data => (
+            <Card variant="h3" {...data} />
+          ))}
         </ul>
       </section>
-    )
-  }
+      {recentPosts.length > 0 && <Hr />}
+    </>
+  )}
+  {recentPosts.length > 0 && (
+    <section id="recent-posts" class="pt-12 pb-6">
+      <h2 class="text-2xl font-semibold tracking-wide">
+        {t("main.recent-posts")}
+      </h2>
+      <ul>
+        {recentPosts.map(
+          (data, index) =>
+            index < SITE.postPerIndex && <Card variant="h3" {...data} />
+        )}
+      </ul>
+    </section>
+  )}
   <div class="my-8 text-center">
     <LinkButton href={getLocalizedPath(lang, "/posts/")}>
       {t("main.all-posts")}

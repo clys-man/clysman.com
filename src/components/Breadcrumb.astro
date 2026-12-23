@@ -1,5 +1,9 @@
 ---
-import { getLangFromUrl, useTranslations, getLocalizedPath } from "../i18n/utils";
+import {
+  getLangFromUrl,
+  useTranslations,
+  getLocalizedPath,
+} from "../i18n/utils";
 
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
@@ -44,39 +48,39 @@ const labelMap: Record<string, string> = {
 ---
 
 <nav class="mx-auto mt-8 mb-1 w-full max-w-app px-4" aria-label="breadcrumb">
-  <ul
-    class="font-light [&>li]:inline [&>li:not(:last-child)>a]:hover:opacity-100"
-  >
+  <ul class="font-light [&>li]:inline [&>li:not(:last-child)>a]:hover:opacity-100">
     <li>
-      <a href={getLocalizedPath(lang, "/")} class="opacity-80">{t("breadcrumb.home")}</a>
-      <span aria-hidden="true" class="opacity-80">&raquo;</span>
+      <a href={getLocalizedPath(lang, "/")} class="opacity-80">
+        {t("breadcrumb.home")}
+      </a>
+      <span aria-hidden="true" class="opacity-80">
+        &raquo;
+      </span>
     </li>
-    {
-      breadcrumbList.map((breadcrumb, index) =>
-        index + 1 === breadcrumbList.length ? (
-          <li>
-            <span
-              class:list={["capitalize opacity-75", { lowercase: index > 0 }]}
-              aria-current="page"
-            >
-              {/* Translate known labels, otherwise decode URI */}
-              {labelMap[decodeURIComponent(breadcrumb).toLowerCase()] ??
-                decodeURIComponent(breadcrumb)}
-            </span>
-          </li>
-        ) : (
-          <li>
-            <a
-              href={getLocalizedPath(lang, `/${breadcrumb}/`)}
-              class="capitalize opacity-70"
-            >
-              {labelMap[decodeURIComponent(breadcrumb).toLowerCase()] ??
-                breadcrumb}
-            </a>
-            <span aria-hidden="true">&raquo;</span>
-          </li>
-        )
+    {breadcrumbList.map((breadcrumb, index) =>
+      index + 1 === breadcrumbList.length ? (
+        <li>
+          <span
+            class:list={["capitalize opacity-75", { lowercase: index > 0 }]}
+            aria-current="page"
+          >
+            {/* Translate known labels, otherwise decode URI */}
+            {labelMap[decodeURIComponent(breadcrumb).toLowerCase()] ??
+              decodeURIComponent(breadcrumb)}
+          </span>
+        </li>
+      ) : (
+        <li>
+          <a
+            href={getLocalizedPath(lang, `/${breadcrumb}/`)}
+            class="capitalize opacity-70"
+          >
+            {labelMap[decodeURIComponent(breadcrumb).toLowerCase()] ??
+              breadcrumb}
+          </a>
+          <span aria-hidden="true">&raquo;</span>
+        </li>
       )
-    }
+    )}
   </ul>
 </nav>

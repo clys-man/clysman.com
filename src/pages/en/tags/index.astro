@@ -18,7 +18,9 @@ const t = useTranslations("en");
   <Header />
   <Main pageTitle={t("pages.tags.title")} pageDesc={t("pages.tags.desc")}>
     <ul>
-      {tags.map(({ tag, tagName }) => <Tag {tag} {tagName} size="lg" />)}
+      {tags.map(({ tag, tagName }) => (
+        <Tag {tag} {tagName} size="lg" />
+      ))}
     </ul>
   </Main>
   <Footer />

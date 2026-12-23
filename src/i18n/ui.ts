@@ -37,7 +37,7 @@ export const ui = {
     "pages.posts.desc": "",
     "pages.tags.title": "Tags",
     "pages.tags.desc": "All the tags used in posts.",
-    "pages.tags.articles-with-tag": 'All the articles with the tag',
+    "pages.tags.articles-with-tag": "All the articles with the tag",
     "pages.tags.view-more": "View more",
     "pages.archives.title": "Archives",
     "pages.archives.desc": "",

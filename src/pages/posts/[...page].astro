@@ -10,7 +10,11 @@ import Pagination from "@/components/Pagination.astro";
 import getSortedPosts from "@/utils/getSortedPosts";
 import getTagsWithCount from "@/utils/getTagsWithCount";
 import { SITE } from "@/config";
-import { getLangFromUrl, getLocalizedPath, useTranslations } from "@/i18n/utils";
+import {
+  getLangFromUrl,
+  getLocalizedPath,
+  useTranslations,
+} from "@/i18n/utils";
 
 export const getStaticPaths = (async ({ paginate }) => {
   const posts = await getCollection("blog_pt", ({ data }) => !data.draft);
@@ -40,38 +44,36 @@ const t = useTranslations(lang);
           <span class="text-xs text-foreground/70">{tags.length}</span>
         </div>
         <ul class="flex gap-2 overflow-x-auto pb-2 lg:block lg:space-y-1 lg:overflow-visible lg:pb-0">
-          {
-            topTags.map(({ tag, tagName, count }) => (
-              <li class="shrink-0 lg:shrink">
-                <a
-                  href={getLocalizedPath(lang, `/tags/${tag}/`)}
-                  class="group flex items-center justify-between gap-3 rounded-sm px-2 py-1.5 text-sm hover:bg-muted focus-visible:no-underline"
-                >
-                  <span class="min-w-0 truncate text-accent decoration-dashed underline-offset-4 group-hover:underline">
-                    #{tagName}
-                  </span>
-                  <span class="rounded-sm bg-muted px-1.5 py-0.5 text-xs text-foreground/75 group-hover:bg-background">
-                    {count}
-                  </span>
-                </a>
-              </li>
-            ))
-          }
+          {topTags.map(({ tag, tagName, count }) => (
+            <li class="shrink-0 lg:shrink">
+              <a
+                href={getLocalizedPath(lang, `/tags/${tag}/`)}
+                class="group flex items-center justify-between gap-3 rounded-sm px-2 py-1.5 text-sm hover:bg-muted focus-visible:no-underline"
+              >
+                <span class="min-w-0 truncate text-accent decoration-dashed underline-offset-4 group-hover:underline">
+                  #{tagName}
+                </span>
+                <span class="rounded-sm bg-muted px-1.5 py-0.5 text-xs text-foreground/75 group-hover:bg-background">
+                  {count}
+                </span>
+              </a>
+            </li>
+          ))}
         </ul>
-        {
-          tags.length > topTags.length && (
-            <a
-              href={getLocalizedPath(lang, "/tags/")}
-              class="mt-4 inline-flex text-sm font-medium text-accent underline decoration-dashed underline-offset-4 hover:opacity-80"
-            >
-              {t("pages.tags.view-more")}
-            </a>
-          )
-        }
+        {tags.length > topTags.length && (
+          <a
+            href={getLocalizedPath(lang, "/tags/")}
+            class="mt-4 inline-flex text-sm font-medium text-accent underline decoration-dashed underline-offset-4 hover:opacity-80"
+          >
+            {t("pages.tags.view-more")}
+          </a>
+        )}
       </aside>
 
       <ul>
-        {page.data.map(data => <Card {...data} />)}
+        {page.data.map(data => (
+          <Card {...data} />
+        ))}
       </ul>
     </div>
   </Main>

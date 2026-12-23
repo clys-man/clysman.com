@@ -24,10 +24,7 @@ export function useTranslations(lang: keyof typeof ui) {
  * Default lang (pt_BR) has no prefix: /posts
  * Other langs get prefixed: /en/posts
  */
-export function getLocalizedPath(
-  lang: keyof typeof ui,
-  path: string
-): string {
+export function getLocalizedPath(lang: keyof typeof ui, path: string): string {
   if (lang === defaultLang) return path;
   return `/${lang}${path === "/" ? "" : path}`;
 }
@@ -35,9 +32,7 @@ export function getLocalizedPath(
 /**
  * Returns the alternate (opposite) language key.
  */
-export function getAlternateLang(
-  lang: keyof typeof ui
-): keyof typeof ui {
+export function getAlternateLang(lang: keyof typeof ui): keyof typeof ui {
   const langs = Object.keys(ui) as (keyof typeof ui)[];
   return langs.find(l => l !== lang) ?? defaultLang;
 }

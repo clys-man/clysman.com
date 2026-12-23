@@ -25,8 +25,7 @@ const getTagsWithCount = (posts: BlogEntry[]) => {
   });
 
   return Array.from(tagsBySlug.values()).sort(
-    (tagA, tagB) =>
-      tagB.count - tagA.count || tagA.tag.localeCompare(tagB.tag)
+    (tagA, tagB) => tagB.count - tagA.count || tagA.tag.localeCompare(tagB.tag)
   );
 };
 

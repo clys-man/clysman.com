@@ -1,4 +1,4 @@
-@plugin '@tailwindcss/typography';
+@plugin "@tailwindcss/typography";
 
 @layer base {
   .prose .katex-display {
@@ -56,7 +56,6 @@
     }
 
     table {
-
       th,
       td {
         @apply border border-border p-2;
