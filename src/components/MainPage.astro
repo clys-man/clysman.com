@@ -47,6 +47,16 @@ const recentPosts = sortedPosts.filter(({ data }) => !data.featured);
     <p>
       {t("main.description")}
     </p>
+    <p class="mt-2">
+      <a
+        href="http://lattes.cnpq.br/1294389031990707"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="text-accent underline decoration-dashed underline-offset-4 hover:opacity-80"
+      >
+        {t("main.lattes")}
+      </a>
+    </p>
     {
       SOCIALS.length > 0 && (
         <div class="mt-4 flex flex-col sm:flex-row sm:items-center">

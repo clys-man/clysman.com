@@ -16,7 +16,8 @@ export const ui = {
     "nav.theme": "Change theme",
     "nav.lang-toggle": "Português",
     "main.description":
-      "lorem ipsum dolor sit amet, consectetur adipiscing elit. mauris in ultrices augue, eget viverra dolor. cras sit amet tellus euismod, aliquet libero non, tempus mi. etiam fringilla odio et lacus efficitur tempor. nullam ultricies aliquam quam a porttitor. suspendisse id blandit tellus, eu sodales enim. curabitur molestie malesuada luctus. duis in nunc ut tellus varius vulputate. proin finibus ligula at turpis suscipit fringilla.",
+      "Bachelor's degree in Computer Science from the University of Fortaleza (UNIFOR). Professional experience in Software Engineering, building systems and applications, especially in back-end development, software architecture and technology solutions. Experience in technological research and development (R&D), taking part in projects that apply technology to process optimization and operational efficiency, with an emphasis on data analysis, machine learning, anomaly detection and failure prediction. Main interests are Software Engineering, Distributed Systems, Artificial Intelligence and Data Science.",
+    "main.lattes": "Lattes CV (in Portuguese)",
     "main.social-links": "Social Links",
     "main.featured": "Featured",
     "main.recent-posts": "Recent Posts",
@@ -68,7 +69,8 @@ export const ui = {
     "nav.theme": "Mudar de tema",
     "nav.lang-toggle": "English",
     "main.description":
-      "lorem ipsum dolor sit amet, consectetur adipiscing elit. mauris in ultrices augue, eget viverra dolor. cras sit amet tellus euismod, aliquet libero non, tempus mi. etiam fringilla odio et lacus efficitur tempor. nullam ultricies aliquam quam a porttitor. suspendisse id blandit tellus, eu sodales enim. curabitur molestie malesuada luctus. duis in nunc ut tellus varius vulputate. proin finibus ligula at turpis suscipit fringilla.",
+      "Bacharel em Ciência da Computação pela Universidade de Fortaleza (UNIFOR). Possui experiência profissional na área de Engenharia de Software, com atuação no desenvolvimento de sistemas e aplicações, especialmente em desenvolvimento back-end, arquitetura de software e construção de soluções tecnológicas. Possui experiência em pesquisa e desenvolvimento tecnológico (P&D), participando de projetos voltados à aplicação de tecnologias para otimização de processos e eficiência operacional, com ênfase em análise de dados, aprendizado de máquina, detecção de anomalias e predição de falhas. Seus interesses concentram-se nas áreas de Engenharia de Software, Sistemas Distribuídos, Inteligência Artificial e Ciência de Dados.",
+    "main.lattes": "Currículo Lattes",
     "main.social-links": "Redes Sociais",
     "main.featured": "Destaques",
     "main.recent-posts": "Postagens Recentes",
