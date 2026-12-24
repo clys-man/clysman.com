@@ -12,7 +12,10 @@ const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
 ---
 
-<Layout title={`${t("about.title")} | ${SITE.title}`}>
+<Layout
+  title={`${t("about.title")} | ${SITE.title}`}
+  description={t("about.description")}
+>
   <Header />
   <Breadcrumb />
   <AboutComponent />

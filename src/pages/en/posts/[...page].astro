@@ -25,7 +25,10 @@ const topTags = tags.slice(0, 10);
 const t = useTranslations("en");
 ---
 
-<Layout title={`${t("pages.posts.title")} | ${SITE.title}`}>
+<Layout
+  title={`${t("pages.posts.title")} | ${SITE.title}`}
+  description={t("pages.posts.description")}
+>
   <Header />
   <Main pageTitle={t("pages.posts.title")} pageDesc={t("pages.posts.desc")}>
     <div class="relative">

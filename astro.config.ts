@@ -1,6 +1,6 @@
 import { rename, rmdir } from "node:fs/promises";
 import type { AstroIntegration } from "astro";
-import { defineConfig, envField } from "astro/config";
+import { defineConfig, envField, fontProviders } from "astro/config";
 import tailwindcss from "@tailwindcss/vite";
 import sitemap from "@astrojs/sitemap";
 import { unified } from "@astrojs/markdown-remark";
@@ -74,6 +74,18 @@ export default defineConfig({
       exclude: ["@resvg/resvg-js"],
     },
   },
+  // Downloaded at build time and served from this site
+  fonts: [
+    {
+      provider: fontProviders.fontsource(),
+      name: "IBM Plex Mono",
+      cssVariable: "--font-ibm-plex-mono",
+      weights: [400, 500, 600, 700],
+      styles: ["normal"],
+      subsets: ["latin"],
+      fallbacks: ["ui-monospace", "monospace"],
+    },
+  ],
   image: {
     responsiveStyles: true,
     layout: "constrained",

@@ -23,6 +23,7 @@ html[data-theme="dark"] {
 }
 
 @theme inline {
+  --font-mono: var(--font-ibm-plex-mono);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-accent: var(--accent);

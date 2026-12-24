@@ -23,6 +23,8 @@ export const ui = {
     "main.all-posts": "All Posts",
     "title.rss-feed": "RSS Feed",
     "about.title": "About",
+    "about.description":
+      "Meet Clysman Alves, a Brazilian software engineer with a degree in Computer Science from UNIFOR and experience in back-end, software architecture and artificial intelligence.",
     "site.description":
       "Personal site of Clysman Alves: software engineering, programming languages, back-end, distributed systems, artificial intelligence and data science.",
     "profile.alt": "Photo of Clysman Alves",
@@ -42,6 +44,8 @@ export const ui = {
     "post.share": "Share this post on:",
     "pages.posts.title": "Posts",
     "pages.posts.desc": "",
+    "pages.posts.description":
+      "Posts by Clysman Alves about software engineering, programming, artificial intelligence, data science and other topics.",
     "pages.tags.title": "Tags",
     "pages.tags.desc": "All the tags used in posts.",
     "pages.tags.articles-with-tag": "All the articles with the tag",
@@ -99,6 +103,8 @@ export const ui = {
     "main.all-posts": "Todas as Postagens",
     "title.rss-feed": "Feed RSS",
     "about.title": "Sobre",
+    "about.description":
+      "Conheça Clysman Alves, engenheiro de software brasileiro, formado em Ciência da Computação pela UNIFOR, com experiência em back-end, arquitetura de software e inteligência artificial.",
     "site.description":
       "Site pessoal de Clysman Alves: engenharia de software, linguagens de programação, back-end, sistemas distribuídos, inteligência artificial e ciência de dados.",
     "profile.alt": "Foto de Clysman Alves",
@@ -118,6 +124,8 @@ export const ui = {
     "post.share": "Compartilhe este post em:",
     "pages.posts.title": "Postagens",
     "pages.posts.desc": "",
+    "pages.posts.description":
+      "Textos de Clysman Alves sobre engenharia de software, programação, inteligência artificial, ciência de dados e outros assuntos.",
     "pages.tags.title": "Tags",
     "pages.tags.desc": "Todas as tags utilizadas nos posts.",
     "pages.tags.articles-with-tag": "Todos os artigos com a tag",
