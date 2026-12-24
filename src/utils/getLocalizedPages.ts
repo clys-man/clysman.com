@@ -72,11 +72,10 @@ export async function getLocalizedPages(url: URL): Promise<LocalizedPage[]> {
   return Promise.all(
     (Object.keys(languages) as Lang[]).map(async lang => {
       const path = await findPage(current, lang, segments);
-      const href = getLocalizedPath(lang, path ?? fallback);
       return {
         lang,
         exists: path !== null,
-        href: href.endsWith("/") ? href : `${href}/`,
+        href: getLocalizedPath(lang, path ?? fallback),
       };
     })
   );

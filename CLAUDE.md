@@ -39,7 +39,7 @@ Portuguese (`pt_BR`) is the default and is served at the root. English is served
 ### Posts
 
 - Post URLs come from `getPath()` (`src/utils/getPath.ts`): subdirectories (e.g. `2025/`) become URL segments, and files or directories starting with `_` are left out of the URL. Files starting with `_` are not loaded at all.
-- `getPath()` returns no language prefix, so wrap it in `getLocalizedPath()` when building links.
+- `getPath()` returns no language prefix, so wrap it in `getLocalizedPath()` when building links. That helper also adds the final slash: the host redirects URLs without it.
 - `postFilter` hides drafts and, outside dev, posts scheduled further ahead than `SITE.scheduledPostMargin`. Every route applies it, so a scheduled post only appears in the first build after its date.
 - Sorting uses `modDatetime`, falling back to `pubDatetime`.
 

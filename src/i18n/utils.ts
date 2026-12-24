@@ -19,12 +19,17 @@ export function useTranslations(lang: keyof typeof ui) {
   };
 }
 
+/** The host redirects pages without the final slash. Files keep their path. */
+export function withTrailingSlash(path: string): string {
+  return path.endsWith("/") || /\.[a-z]+$/.test(path) ? path : `${path}/`;
+}
+
 /**
- * Returns the localized path for a given lang.
- * Default lang (pt_BR) has no prefix: /posts
- * Other langs get prefixed: /en/posts
+ * Returns the localized path for a given lang, ending in a slash.
+ * Default lang (pt_BR) has no prefix: /posts/
+ * Other langs get prefixed: /en/posts/
  */
 export function getLocalizedPath(lang: keyof typeof ui, path: string): string {
-  if (lang === defaultLang) return path;
-  return `/${lang}${path === "/" ? "" : path}`;
+  const localizedPath = withTrailingSlash(path);
+  return lang === defaultLang ? localizedPath : `/${lang}${localizedPath}`;
 }
